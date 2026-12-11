@@ -62,7 +62,8 @@ cd Task-manager
 **Diriba**
 
 - GitHub: [@diro25](https://github.com/diro25)
-- LinkedIn: add your LinkedIn link here
+- LinkedIn:www.linkedin.com/in/diriba-adugna
+
 
 ## License
 
