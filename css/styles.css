@@ -3,7 +3,7 @@
    1 Reset         2 Variables     3 Base         4 Header
    5 Dashboard     6 Layout        7 Form         8 Task list
    9 Categories   10 Search       11 About       12 Footer
-   13 Breakpoints (mobile-first: phone styles first)
+   13 Breakpoints ( phone styles first)
    ========================================================== */
 
 /* ========== 1. RESET ========== */
@@ -194,7 +194,7 @@ header a:focus-visible {
   gap: var(--space-lg);
 }
 
-.layout > * {
+.layout>* {
   min-width: 0;
 }
 
@@ -204,6 +204,13 @@ header a:focus-visible {
   background: var(--color-surface);
   border-radius: var(--radius);
   box-shadow: var(--box-shadow);
+
+  input[type="text"],
+  input[type="date"],
+  input[type="search"],
+  select {
+    height: 3rem;
+  }
 }
 
 .add-task form {
@@ -354,12 +361,29 @@ select:focus {
   border-radius: 999px;
 }
 
-.badge-high { background: var(--badge-high); }
-.badge-medium { background: var(--badge-medium); }
-.badge-low { background: var(--badge-low); }
-.badge-pending { background: var(--badge-pending); }
-.badge-progress { background: var(--badge-progress); }
-.badge-completed { background: var(--badge-completed); }
+.badge-high {
+  background: var(--badge-high);
+}
+
+.badge-medium {
+  background: var(--badge-medium);
+}
+
+.badge-low {
+  background: var(--badge-low);
+}
+
+.badge-pending {
+  background: var(--badge-pending);
+}
+
+.badge-progress {
+  background: var(--badge-progress);
+}
+
+.badge-completed {
+  background: var(--badge-completed);
+}
 
 /* Edit and Delete look different */
 .btn-edit {
@@ -430,11 +454,25 @@ select:focus {
   color: var(--color-muted);
 }
 
-.cat-personal { border-top-color: var(--cat-personal); }
-.cat-education { border-top-color: var(--cat-education); }
-.cat-work { border-top-color: var(--cat-work); }
-.cat-health { border-top-color: var(--cat-health); }
-.cat-other { border-top-color: var(--cat-other); }
+.cat-personal {
+  border-top-color: var(--cat-personal);
+}
+
+.cat-education {
+  border-top-color: var(--cat-education);
+}
+
+.cat-work {
+  border-top-color: var(--cat-work);
+}
+
+.cat-health {
+  border-top-color: var(--cat-health);
+}
+
+.cat-other {
+  border-top-color: var(--cat-other);
+}
 
 /* ========== 10. SEARCH AND FILTER (Flexbox) ========== */
 .search {
