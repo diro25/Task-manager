@@ -25,7 +25,7 @@ Coming soon. I will deploy it after the JavaScript stage.
 - Different looks for completed and overdue tasks, and separate Edit and Delete buttons
 - Category cards, each with its own accent color
 - Search and filter bar that stacks on phones and becomes one row on larger screens
-- Dark mode that follows the device setting
+- Light and dark mode with a toggle switch in the header (CSS only, no JavaScript)
 - Smooth scrolling from the navigation links
 - Responsive layout tested at 375px, 768px, and 1280px
 
@@ -63,7 +63,7 @@ cd Task-manager
 - Building a navbar with Flexbox and card layouts with Grid (`repeat(auto-fill, minmax())`)
 - Writing mobile-first CSS with `min-width` media queries
 - Debugging with browser DevTools, such as finding a 404 on the stylesheet in the Network tab
-- Making a dark mode with CSS variables and `prefers-color-scheme`
+- Making a light/dark mode switch with CSS variables and a checkbox (no JavaScript)
 
 ## Future Improvements
 
