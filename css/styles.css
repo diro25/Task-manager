@@ -1,45 +1,111 @@
+/* ==========================================================
+   TaskFlow | Personal Task Manager | style.css
+   1 Reset         2 Variables     3 Base         4 Header
+   5 Dashboard     6 Layout        7 Form         8 Task list
+   9 Categories   10 Search       11 About       12 Footer
+   13 Breakpoints (mobile-first: phone styles first)
+   ========================================================== */
+
+/* ========== 1. RESET ========== */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* ========== 2. VARIABLES ========== */
 :root {
-  --primary-color: #4caf50;
+  /* colors */
+  --primary-color: #2e7d32;
+  --primary-light: #e8f5e9;
   --secondary-color: #233152;
-  --color-text: #333;
-  --color-bg: #f3f4f4;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-on-dark-muted: #cbd5e1;
+  --color-bg: #f3f4f6;
   --color-surface: #ffffff;
-  --color-border: #ccc;
+  --color-border: #d1d5db;
+  --focus-color: #fbbf24;
 
+  /* priority and status badges */
+  --badge-high: #dc2626;
+  --badge-medium: #b45309;
+  --badge-low: #15803d;
+  --badge-pending: #64748b;
+  --badge-progress: #2563eb;
+  --badge-completed: #0f766e;
 
+  /* category accents */
+  --cat-personal: #7c3aed;
+  --cat-education: #2563eb;
+  --cat-work: #ea580c;
+  --cat-health: #16a34a;
+  --cat-other: #64748b;
+
+  /* spacing */
   --space-sm: 0.5rem;
   --space-md: 1rem;
   --space-lg: 1.5rem;
-  --space-xl: 2rem; 
+  --space-xl: 2rem;
+
+  /* shape and effects */
   --radius: 0.75rem;
-  --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  --transition: all 0.3s ease;
+  --box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  --box-shadow-hover: 0 6px 14px rgba(0, 0, 0, 0.15);
+  --transition: all 0.25s ease;
 }
+
+/* ========== 3. BASE ========== */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1rem;
   line-height: 1.5;
   color: var(--color-text);
   background: var(--color-bg);
 }
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  display: grid;
+  gap: var(--space-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-md);
+}
+
+main h2 {
+  margin: 0 0 var(--space-md);
+  color: var(--secondary-color);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* ========== 4. HEADER (Flexbox) ========== */
 header {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
   padding: var(--space-md);
-  background: var(--secondary-color);
   color: #fff;
+  background: var(--secondary-color);
 }
 
 header h1 {
   margin: 0;
+  font-size: 1.75rem;
 }
 
 header nav ul {
@@ -51,78 +117,425 @@ header nav ul {
   list-style: none;
 }
 
-header a {
+header nav a {
   display: block;
-  padding: var(--space-sm) var(--space-md);
+  padding: 0.65rem 1rem;
   color: #fff;
   text-decoration: none;
   border-radius: var(--radius);
   transition: var(--transition);
 }
 
-header a:hover {
+header nav a:hover {
   background: var(--primary-color);
 }
 
-header section h2 {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--color-muted);
+header a:focus-visible {
+  outline-color: var(--focus-color);
 }
 
-header section p {
+.profile h2 {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-on-dark-muted);
+}
+
+.profile p {
   margin: 0;
 }
 
-/* ========== 5. DASHBOARD (Grid, mobile-first) ========== */
+/* ========== 5. DASHBOARD (Grid) ========== */
 .stats {
   display: grid;
-  grid-template-columns: 1fr;  /* phone: 1 column */
+  grid-template-columns: 1fr;
   gap: var(--space-md);
-  padding: var(--space-md);
 }
 
 .stats h2 {
-  grid-column: 1 / -1;         /* heading spans the full width */
+  grid-column: 1 / -1;
   margin: 0;
 }
 
 .stats article {
   padding: var(--space-md);
   background: var(--color-surface);
+  border-top: 4px solid var(--primary-color);
   border-radius: var(--radius);
   box-shadow: var(--box-shadow);
+  transition: var(--transition);
+}
+
+.stats article:hover {
+  box-shadow: var(--box-shadow-hover);
+  transform: translateY(-2px);
 }
 
 .stats h3 {
   margin: 0;
   font-size: 0.875rem;
+  font-weight: 600;
   color: var(--color-muted);
 }
 
 .stats p {
   margin: 0;
-  font-size: 2rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--secondary-color);
+}
+
+/* ========== 6. LAYOUT (form + task list) ========== */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.layout > * {
+  min-width: 0;
+}
+
+/* ========== 7. FORM ========== */
+.add-task {
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--box-shadow);
+}
+
+.add-task form {
+  display: grid;
+  gap: var(--space-md);
+}
+
+fieldset {
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0 var(--space-sm);
   font-weight: 700;
   color: var(--secondary-color);
 }
 
-/* ========== 9. BREAKPOINTS ========== */
+.fields-row {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.field {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="search"],
+textarea,
+select {
+  width: 100%;
+  padding: 0.6rem var(--space-md);
+  font: inherit;
+  color: var(--color-text);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--primary-color);
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--primary-color);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 3px solid var(--primary-light);
+  border-color: var(--primary-color);
+}
+
+/* buttons */
+.btn {
+  padding: 0.6rem var(--space-md);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--primary-color);
+}
+
+.btn-primary:hover {
+  background: var(--secondary-color);
+}
+
+/* ========== 8. TASK LIST (Grid + Flexbox) ========== */
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tasks article {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 100%;
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-left: 5px solid var(--primary-color);
+  border-radius: var(--radius);
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+}
+
+.tasks article:hover {
+  box-shadow: var(--box-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.tasks article h3,
+.tasks article p {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.tasks article h3 {
+  color: var(--secondary-color);
+}
+
+/* badges */
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 999px;
+}
+
+.badge-high { background: var(--badge-high); }
+.badge-medium { background: var(--badge-medium); }
+.badge-low { background: var(--badge-low); }
+.badge-pending { background: var(--badge-pending); }
+.badge-progress { background: var(--badge-progress); }
+.badge-completed { background: var(--badge-completed); }
+
+/* Edit and Delete look different */
+.btn-edit {
+  margin-left: auto;
+  color: var(--primary-color);
+  background: transparent;
+  border-color: var(--primary-color);
+}
+
+.btn-edit:hover {
+  color: #fff;
+  background: var(--primary-color);
+}
+
+.btn-delete {
+  color: #fff;
+  background: var(--badge-high);
+}
+
+.btn-delete:hover {
+  background: #991b1b;
+}
+
+/* completed task looks different */
+.tasks .done {
+  opacity: 0.75;
+  border-left-color: var(--badge-completed);
+  background: #f0fdfa;
+}
+
+.tasks .done h3 {
+  text-decoration: line-through;
+}
+
+/* ========== 9. CATEGORIES (Grid) ========== */
+.categories-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-top: 5px solid var(--color-muted);
+  border-radius: var(--radius);
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+}
+
+.category:hover {
+  box-shadow: var(--box-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.category strong {
+  font-size: 1.1rem;
+  color: var(--secondary-color);
+}
+
+.category span {
+  color: var(--color-muted);
+}
+
+.cat-personal { border-top-color: var(--cat-personal); }
+.cat-education { border-top-color: var(--cat-education); }
+.cat-work { border-top-color: var(--cat-work); }
+.cat-health { border-top-color: var(--cat-health); }
+.cat-other { border-top-color: var(--cat-other); }
+
+/* ========== 10. SEARCH AND FILTER (Flexbox) ========== */
+.search {
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--box-shadow);
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ========== 11. ABOUT ========== */
+.about {
+  padding: var(--space-md);
+  background: var(--primary-light);
+  border-left: 5px solid var(--primary-color);
+  border-radius: var(--radius);
+}
+
+.about p {
+  margin: 0;
+}
+
+/* ========== 12. FOOTER (Flexbox) ========== */
+footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+  padding: var(--space-lg) var(--space-md);
+  color: #fff;
+  background: var(--secondary-color);
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: #fff;
+  text-decoration: underline;
+  transition: var(--transition);
+}
+
+footer a:hover {
+  color: #a5d6a7;
+}
+
+footer a:focus-visible {
+  outline-color: var(--focus-color);
+}
+
+/* ========== 13. BREAKPOINTS (mobile-first) ========== */
+/* Tablet: about 768px */
 @media (min-width: 768px) {
+  main {
+    padding: var(--space-lg);
+  }
+
   header {
-    flex-direction: row;       /* tablet and up: one row */
+    flex-direction: row;
     align-items: center;
   }
+
   header nav {
-    margin-left: auto;         /* pushes nav and profile to the right */
+    margin-left: auto;
   }
+
   .stats {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .search-form {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .search-form .field {
+    flex: 1;
+  }
+
+  footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 
+/* Desktop: 1024px and wider */
 @media (min-width: 1024px) {
   .stats {
-    grid-template-columns: repeat(4, 1fr);  /* desktop: all four in one row */
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .layout {
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
   }
 }
