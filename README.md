@@ -1,38 +1,39 @@
 # TaskFlow | Personal Task Manager
 
-A responsive task manager interface. Stage 1 built the HTML structure, and Stage 2 (this version) styles it with CSS using Flexbox, Grid, CSS variables, and mobile-first media queries. JavaScript comes next.
+A responsive task manager interface. Stage 1 built the HTML structure, and Stage 2 (this version) styles it with CSS using Flexbox, Grid, CSS variables, and mobile-first media queries. Stage 3 will add JavaScript so the tasks actually work.
 
 ## Preview
 
-**Desktop**
+**Desktop (1280px)**
 
 ![TaskFlow desktop view](screenshots/desktop.png)
 
-**Mobile**
+**Mobile (375px)**
 
 ![TaskFlow mobile view](screenshots/mobile.png)
 
 ## Live Demo
 
-Coming soon. I will deploy it after the JavaScript stage.
+[https://diro25.github.io/Task-manager/](https://diro25.github.io/Task-manager/)
 
 ## Features
 
-- Sticky header with logo, navigation links, and profile info
-- Dashboard with four statistic cards that change from 1 to 2 to 4 columns
-- Add-task form with grouped fields, focus states, and a styled submit button
+- Header with the logo, navigation links, profile info, and a light/dark mode switch
+- Sticky header on tablet and desktop screens
+- Dashboard with four statistic cards (1, then 2, then 4 columns as the screen grows)
+- Add-task form with grouped fields, hover and focus states, and a styled submit button
 - Task cards with color-coded priority and status badges
-- Different looks for completed and overdue tasks, and separate Edit and Delete buttons
+- Completed and overdue tasks look different, and Edit and Delete have different styles
 - Category cards, each with its own accent color
 - Search and filter bar that stacks on phones and becomes one row on larger screens
-- Light and dark mode with a toggle switch in the header (CSS only, no JavaScript)
+- Light and dark mode, using only CSS (no JavaScript)
 - Smooth scrolling from the navigation links
 - Responsive layout tested at 375px, 768px, and 1280px
 
 ## Built With
 
 - HTML5 (semantic elements, forms, lists)
-- CSS3 (Flexbox, Grid, named grid areas, variables, media queries)
+- CSS3 (Flexbox, Grid, named grid areas, CSS variables, media queries)
 
 ## Project Structure
 
@@ -63,14 +64,14 @@ cd Task-manager
 - Building a navbar with Flexbox and card layouts with Grid (`repeat(auto-fill, minmax())`)
 - Writing mobile-first CSS with `min-width` media queries
 - Debugging with browser DevTools, such as finding a 404 on the stylesheet in the Network tab
-- Making a light/dark mode switch with CSS variables and a checkbox (no JavaScript)
+- Making a light/dark mode switch with CSS variables and a checkbox, without JavaScript
 
 ## Future Improvements
 
 - Add JavaScript to add, edit, delete, search, and filter tasks
 - Update the dashboard numbers automatically
 - Save tasks in the browser with Local Storage
-- Deploy the app with GitHub Pages
+- Remember the light/dark choice between visits
 
 ## Author
 
