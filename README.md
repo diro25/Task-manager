@@ -1,28 +1,38 @@
 # TaskFlow | Personal Task Manager
 
-A simple task manager built to practice HTML5 structure. It has a dashboard, a task form, a task list, categories, and a search and filter bar. This is Stage 1 (HTML only) of a project I will keep building with CSS and JavaScript.
+A responsive task manager interface. Stage 1 built the HTML structure, and Stage 2 (this version) styles it with CSS using Flexbox, Grid, CSS variables, and mobile-first media queries. JavaScript comes next.
 
 ## Preview
 
-![TaskFlow preview](assets/images/preview.png)
+**Desktop**
+
+![TaskFlow desktop view](screenshots/desktop.png)
+
+**Mobile**
+
+![TaskFlow mobile view](screenshots/mobile.png)
 
 ## Live Demo
 
-Coming soon. I will deploy it after the CSS and JavaScript stages.
+Coming soon. I will deploy it after the JavaScript stage.
 
 ## Features
 
-- Header with the app name, navigation links, and a profile section
-- Dashboard with task statistics (total, completed, pending, overdue)
-- Form to add a new task (title, description, due date, priority, category, status, reminder)
-- Task list with five sample tasks, each with a completion checkbox, Edit button, and Delete button
-- Task categories with short descriptions
-- Search and filter controls (by name, category, and status)
-- Footer with copyright, developer name, and a contact link
+- Sticky header with logo, navigation links, and profile info
+- Dashboard with four statistic cards that change from 1 to 2 to 4 columns
+- Add-task form with grouped fields, focus states, and a styled submit button
+- Task cards with color-coded priority and status badges
+- Different looks for completed and overdue tasks, and separate Edit and Delete buttons
+- Category cards, each with its own accent color
+- Search and filter bar that stacks on phones and becomes one row on larger screens
+- Dark mode that follows the device setting
+- Smooth scrolling from the navigation links
+- Responsive layout tested at 375px, 768px, and 1280px
 
 ## Built With
 
 - HTML5 (semantic elements, forms, lists)
+- CSS3 (Flexbox, Grid, named grid areas, variables, media queries)
 
 ## Project Structure
 
@@ -30,6 +40,11 @@ Coming soon. I will deploy it after the CSS and JavaScript stages.
 task-manager/
 ├── index.html
 ├── README.md
+├── css/
+│   └── style.css
+├── screenshots/
+│   ├── desktop.png
+│   └── mobile.png
 └── assets/
     └── images/
 ```
@@ -44,26 +59,25 @@ cd Task-manager
 
 ## What I Learned
 
-- How to structure a page with semantic elements like `header`, `nav`, `main`, `section`, `article`, and `footer`
-- How to build accessible forms by connecting every `label` to its input with `for` and `id`
-- Why heading levels should follow a clear outline (one `h1`, then `h2`, then `h3`)
-- Why every `id` must be unique
-- How to use Git and GitHub with SSH, and how to fix a rejected push
+- Using a `box-sizing: border-box` reset and CSS variables to keep styles consistent
+- Building a navbar with Flexbox and card layouts with Grid (`repeat(auto-fill, minmax())`)
+- Writing mobile-first CSS with `min-width` media queries
+- Debugging with browser DevTools, such as finding a 404 on the stylesheet in the Network tab
+- Making a dark mode with CSS variables and `prefers-color-scheme`
 
 ## Future Improvements
 
-- Add CSS for colors, layout, and responsive design (Flexbox and Grid)
 - Add JavaScript to add, edit, delete, search, and filter tasks
 - Update the dashboard numbers automatically
 - Save tasks in the browser with Local Storage
+- Deploy the app with GitHub Pages
 
 ## Author
 
 **Diriba**
 
 - GitHub: [@diro25](https://github.com/diro25)
-- LinkedIn:www.linkedin.com/in/diriba-adugna
-
+- LinkedIn: add your LinkedIn link here
 
 ## License
 
